@@ -1,0 +1,103 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4">Gomoku AI Game</h1>
+
+        <p class="lead">
+            A Client-Server AI game built with ASP.NET Core MVC, Entity Framework Core,
+            SQL Server, JavaScript Fetch, and a heuristic AI engine.
+        </p>
+
+        <div class="mt-4">
+            <a class="btn btn-primary btn-lg" asp-controller="Games" asp-action="Board" asp-route-difficulty="Easy">
+                Start Easy Game
+            </a>
+
+            <a class="btn btn-outline-primary btn-lg" asp-controller="Games" asp-action="Board" asp-route-difficulty="Medium">
+                Start Medium Game
+            </a>
+
+            <a class="btn btn-outline-danger btn-lg" asp-controller="Games" asp-action="Board" asp-route-difficulty="Hard">
+                Start Hard Game
+            </a>
+        </div>
+    </div>
+
+    <hr />
+
+    <div class="row mt-5">
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-header">
+                    AI Game
+                </div>
+                <div class="card-body">
+                    <p>
+                        The game is played on a 15 × 15 board.
+                        The human player uses X and the AI uses O.
+                        The first player to create five consecutive symbols wins.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-header">
+                    Server-Side Logic
+                </div>
+                <div class="card-body">
+                    <p>
+                        Player moves are sent to the server using JavaScript Fetch.
+                        The server calculates the AI move, checks the winner,
+                        and returns the updated board.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-header">
+                    Database
+                </div>
+                <div class="card-body">
+                    <p>
+                        Every game and every move are saved in a SQL Server database
+                        using Entity Framework Core. The system supports history,
+                        replay, and statistics.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-3 mb-3">
+            <a class="btn btn-secondary w-100" asp-controller="Games" asp-action="History">
+                Game History
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <a class="btn btn-secondary w-100" asp-controller="Statistics" asp-action="Index">
+                Statistics
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <a class="btn btn-secondary w-100" asp-controller="Home" asp-action="Rules">
+                Rules & AI
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <a class="btn btn-secondary w-100" asp-controller="Games" asp-action="Board">
+                New Game
+            </a>
+        </div>
+    </div>
+</div>

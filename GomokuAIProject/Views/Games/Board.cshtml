@@ -1,0 +1,49 @@
+﻿@{
+    ViewData["Title"] = "Gomoku Game";
+}
+
+<link rel="stylesheet" href="~/css/game.css" />
+
+<div class="game-page">
+    <h1>Gomoku AI Game</h1>
+
+    <p class="game-info">
+        Player: @ViewBag.PlayerName | Board Size: 15 × 15 | Player Symbol: X | AI: O | Difficulty: @ViewBag.Difficulty
+    </p>
+    <input type="hidden" id="gameId" value="" />
+    <input type="hidden" id="difficulty" value="@ViewBag.Difficulty" />
+    @Html.AntiForgeryToken()
+  
+
+    <div id="status" class="status">
+        Click on an empty cell to place X
+    </div>
+    <div class="difficulty-buttons">
+        <a class="btn btn-outline-secondary" asp-controller="Games" asp-action="Board" asp-route-difficulty="Easy">
+            Easy
+        </a>
+
+        <a class="btn btn-outline-primary" asp-controller="Games" asp-action="Board" asp-route-difficulty="Medium">
+            Medium
+        </a>
+
+        <a class="btn btn-outline-danger" asp-controller="Games" asp-action="Board" asp-route-difficulty="Hard">
+            Hard
+        </a>
+    </div>
+    <div class="board" id="board">
+        @for (int row = 0; row < 15; row++)
+        {
+            for (int col = 0; col < 15; col++)
+            {
+                <button class="cell" data-row="@row" data-col="@col"></button>
+            }
+        }
+    </div>
+
+    <button id="resetBtn" class="reset-btn">
+        New Game
+    </button>
+</div>
+
+<script src="~/js/game.js" asp-append-version="true"></script>

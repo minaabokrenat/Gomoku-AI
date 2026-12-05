@@ -1,0 +1,124 @@
+﻿.game-page {
+    text-align: center;
+    margin-top: 30px;
+    font-family: Arial, sans-serif;
+}
+
+.game-info {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.status {
+    margin: 15px auto;
+    padding: 10px;
+    width: 400px;
+    background-color: #f2f2f2;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(15, 35px);
+    grid-template-rows: repeat(15, 35px);
+    gap: 2px;
+    justify-content: center;
+    margin: 20px auto;
+}
+
+.cell {
+    width: 35px;
+    height: 35px;
+    border: 1px solid #333;
+    background-color: white;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+    .cell:hover {
+        background-color: #e6e6e6;
+    }
+
+    .cell.player {
+        color: #1d4ed8;
+        background-color: #dbeafe;
+    }
+
+    .cell.ai {
+        color: #dc2626;
+        background-color: #fee2e2;
+    }
+
+.reset-btn {
+    margin-top: 15px;
+    padding: 10px 25px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    background-color: #333;
+    color: white;
+}
+
+    .reset-btn:hover {
+        background-color: #555;
+    }
+.history-page {
+    text-align: center;
+    margin-top: 30px;
+    font-family: Arial, sans-serif;
+}
+
+.history-table {
+    margin: 25px auto;
+    border-collapse: collapse;
+    width: 90%;
+    max-width: 1000px;
+}
+
+    .history-table th,
+    .history-table td {
+        border: 1px solid #333;
+        padding: 10px;
+        text-align: center;
+    }
+
+    .history-table th {
+        background-color: #f2f2f2;
+        font-weight: bold;
+    }
+
+    .history-table tr:nth-child(even) {
+        background-color: #fafafa;
+    }
+
+.new-game-link {
+    display: inline-block;
+    margin: 15px;
+    padding: 10px 20px;
+    background-color: #333;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+    .new-game-link:hover {
+        background-color: #555;
+        color: white;
+    }
+.replay-buttons {
+    margin-top: 20px;
+}
+
+    .replay-buttons .reset-btn {
+        margin: 5px;
+    }
+.difficulty-buttons {
+    margin: 15px;
+}
+
+    .difficulty-buttons .btn {
+        margin: 5px;
+    }

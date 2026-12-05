@@ -1,0 +1,166 @@
+﻿@{
+    ViewData["Title"] = "Rules and AI Explanation";
+}
+
+<div class="container mt-4">
+    <h1>Gomoku AI Game</h1>
+
+    <p class="lead">
+        This project is a Client-Server AI game based on Gomoku.
+        The player competes against the computer on a 15 × 15 board.
+    </p>
+
+    <hr />
+
+    <h2>Game Rules</h2>
+
+    <ul>
+        <li>The board size is 15 × 15.</li>
+        <li>The human player uses X.</li>
+        <li>The AI player uses O.</li>
+        <li>Each turn, a player places one symbol in an empty cell.</li>
+        <li>The first player to create five consecutive symbols wins.</li>
+        <li>Five symbols can be horizontal, vertical, or diagonal.</li>
+        <li>If the board is full and no player wins, the game ends in a draw.</li>
+    </ul>
+
+    <hr />
+
+    <h2>AI Difficulty Levels</h2>
+
+    <div class="row mt-3">
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-header">
+                    Easy
+                </div>
+                <div class="card-body">
+                    <p>
+                        The Easy AI chooses a random empty cell near existing moves.
+                        This level is simple and does not use deep strategy.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-header">
+                    Medium
+                </div>
+                <div class="card-body">
+                    <p>
+                        The Medium AI checks for immediate winning moves.
+                        If the player is about to win, the AI blocks the winning move.
+                        Otherwise, it chooses a simple move near the played cells.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-header">
+                    Hard
+                </div>
+                <div class="card-body">
+                    <p>
+                        The Hard AI uses heuristic evaluation.
+                        It evaluates attack opportunities, defense needs,
+                        center control, open sequences, and possible player replies.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr />
+
+    <h2>AI Logic</h2>
+
+    <p>
+        The AI gives a score to possible moves. A move gets a higher score if it creates
+        a strong sequence for the AI or blocks a dangerous sequence by the player.
+    </p>
+
+    <table class="table table-bordered table-striped mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Situation</th>
+                <th>AI Priority</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>AI can create five in a row</td>
+                <td>Very high priority</td>
+            </tr>
+            <tr>
+                <td>Player can create five in a row</td>
+                <td>Block immediately</td>
+            </tr>
+            <tr>
+                <td>AI can create four open symbols</td>
+                <td>High attack priority</td>
+            </tr>
+            <tr>
+                <td>Player has four open symbols</td>
+                <td>High defense priority</td>
+            </tr>
+            <tr>
+                <td>AI can build three open symbols</td>
+                <td>Medium attack priority</td>
+            </tr>
+            <tr>
+                <td>Move is close to the center</td>
+                <td>Small bonus</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr />
+
+    <h2>Database Usage</h2>
+
+    <p>
+        The system saves each game and each move in a SQL Server database using
+        Entity Framework Core.
+    </p>
+
+    <ul>
+        <li><strong>Games:</strong> saves game status, winner, difficulty, start time, and finish time.</li>
+        <li><strong>GameMoves:</strong> saves every move with row, column, symbol, and move number.</li>
+        <li><strong>GameResults:</strong> saves the final result of completed games.</li>
+        <li><strong>Users:</strong> registered players, with passwords stored as salted hashes. Players who do not sign in play as a shared demo player.</li>
+    </ul>
+
+    <hr />
+
+    <h2>Project Features</h2>
+
+    <ul>
+        <li>ASP.NET Core MVC project structure.</li>
+        <li>Client-Server communication using JavaScript fetch.</li>
+        <li>Server-side AI logic in C#.</li>
+        <li>SQL Server database with Entity Framework Core.</li>
+        <li>Game history page.</li>
+        <li>Replay step-by-step page.</li>
+        <li>Statistics page.</li>
+        <li>Three AI difficulty levels.</li>
+    </ul>
+
+    <div class="mt-4">
+        <a class="btn btn-primary" asp-controller="Games" asp-action="Board">
+            Start Game
+        </a>
+
+        <a class="btn btn-secondary" asp-controller="Games" asp-action="History">
+            Game History
+        </a>
+
+        <a class="btn btn-outline-dark" asp-controller="Statistics" asp-action="Index">
+            Statistics
+        </a>
+    </div>
+</div>

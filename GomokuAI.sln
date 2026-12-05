@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GomokuAIProject", "GomokuAIProject\GomokuAIProject.csproj", "{E6B2E2E4-FFE9-47AB-B337-8F2CFC24E080}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{944203F9-8602-4A62-90BD-98C15F0F483E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GomokuAIProject.Tests", "tests\GomokuAIProject.Tests\GomokuAIProject.Tests.csproj", "{48D312F9-5AFF-48CE-A4F4-03BA65BC276B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E6B2E2E4-FFE9-47AB-B337-8F2CFC24E080}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E6B2E2E4-FFE9-47AB-B337-8F2CFC24E080}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E6B2E2E4-FFE9-47AB-B337-8F2CFC24E080}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E6B2E2E4-FFE9-47AB-B337-8F2CFC24E080}.Release|Any CPU.Build.0 = Release|Any CPU
+		{48D312F9-5AFF-48CE-A4F4-03BA65BC276B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{48D312F9-5AFF-48CE-A4F4-03BA65BC276B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{48D312F9-5AFF-48CE-A4F4-03BA65BC276B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{48D312F9-5AFF-48CE-A4F4-03BA65BC276B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{48D312F9-5AFF-48CE-A4F4-03BA65BC276B} = {944203F9-8602-4A62-90BD-98C15F0F483E}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,81 @@
+﻿@model GomokuAIProject.Models.Game
+
+@{
+    ViewData["Title"] = "Replay Game";
+
+    var moves = Model.Moves
+        .OrderBy(m => m.MoveNumber)
+        .Select(m => new
+        {
+            row = m.Row,
+            col = m.Col,
+            symbol = m.Symbol,
+            moveNumber = m.MoveNumber
+        })
+        .ToList();
+
+    var movesJson = System.Text.Json.JsonSerializer.Serialize(moves);
+}
+
+<link rel="stylesheet" href="~/css/game.css" />
+
+<div class="game-page">
+    <h1>Replay Game #@Model.Id</h1>
+
+    <p class="game-info">
+        Difficulty: @Model.Difficulty |
+        Winner: @Model.Winner |
+        Total Moves: @Model.Moves.Count
+    </p>
+
+    <div id="replayStatus" class="status">
+        Click Next Move to start the replay.
+    </div>
+
+    <div class="board" id="replayBoard">
+        @for (int row = 0; row < 15; row++)
+        {
+            for (int col = 0; col < 15; col++)
+            {
+                <button class="cell"
+                        data-row="@row"
+                        data-col="@col"
+                        disabled>
+                </button>
+            }
+        }
+    </div>
+
+    <div class="replay-buttons">
+        <button id="previousMoveBtn" class="reset-btn">
+            Previous Move
+        </button>
+
+        <button id="nextMoveBtn" class="reset-btn">
+            Next Move
+        </button>
+
+        <button id="restartReplayBtn" class="reset-btn">
+            Restart Replay
+        </button>
+
+        <button id="showFullGameBtn" class="reset-btn">
+            Show Full Game
+        </button>
+    </div>
+
+    <div class="mt-3">
+        <a class="new-game-link" asp-controller="Games" asp-action="History">
+            Back to History
+        </a>
+
+        <a class="new-game-link" asp-controller="Games" asp-action="Board">
+            Start New Game
+        </a>
+    </div>
+</div>
+
+<script>
+    const replayMoves = @Html.Raw(movesJson);
+</script>
+<script src="~/js/replay.js" asp-append-version="true"></script>

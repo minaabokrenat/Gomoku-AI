@@ -1,0 +1,71 @@
+﻿@model List<GomokuAIProject.Models.Game>
+
+@{
+    ViewData["Title"] = "Game History";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h1>Game History</h1>
+            <p class="text-muted">
+                This page shows your saved games from the database.
+            </p>
+        </div>
+
+        <a class="btn btn-primary" asp-controller="Games" asp-action="Board">
+            Start New Game
+        </a>
+    </div>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            No games were found.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Game Id</th>
+                    <th>Difficulty</th>
+                    <th>Status</th>
+                    <th>Winner</th>
+                    <th>Total Moves</th>
+                    <th>Started At</th>
+                    <th>Finished At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var game in Model)
+                {
+                    <tr>
+                        <td>@game.Id</td>
+                        <td>@game.Difficulty</td>
+                        <td>@game.Status</td>
+                        <td>@game.Winner</td>
+                        <td>@game.Moves.Count</td>
+                        <td>@game.StartedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            @(game.FinishedAt.HasValue
+                                                ? game.FinishedAt.Value.ToString("dd/MM/yyyy HH:mm")
+                                                : "Not finished")
+                </td>
+                <td>
+                    <a class="btn btn-sm btn-outline-primary"
+                       asp-controller="Games"
+                       asp-action="Replay"
+                       asp-route-id="@game.Id">
+                        Replay
+                    </a>
+                </td>
+            </tr>
+                        }
+            </tbody>
+        </table>
+    }
+</div>

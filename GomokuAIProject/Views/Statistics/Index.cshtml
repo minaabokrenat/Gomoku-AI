@@ -1,0 +1,128 @@
+﻿@model List<GomokuAIProject.Models.Game>
+
+@{
+    ViewData["Title"] = "Statistics";
+}
+
+<div class="container mt-4">
+    <h1>Game Statistics</h1>
+
+    <p class="text-muted">
+        This page shows statistics based on your saved games in the database.
+    </p>
+
+    <div class="row mt-4">
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Total Games</h5>
+                    <h2>@ViewBag.TotalGames</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Player Wins</h5>
+                    <h2>@ViewBag.PlayerWins</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>AI Wins</h5>
+                    <h2>@ViewBag.AIWins</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Draws</h5>
+                    <h2>@ViewBag.Draws</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Active Games</h5>
+                    <h2>@ViewBag.ActiveGames</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Total Moves</h5>
+                    <h2>@ViewBag.TotalMoves</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Player Win Rate</h5>
+                    <h2>@ViewBag.PlayerWinRate.ToString("0.00")%</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="mt-5">Last Games</h3>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            No games were found.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped table-hover mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>Game Id</th>
+                    <th>Difficulty</th>
+                    <th>Status</th>
+                    <th>Winner</th>
+                    <th>Total Moves</th>
+                    <th>Started At</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var game in Model)
+                {
+                    <tr>
+                        <td>@game.Id</td>
+                        <td>@game.Difficulty</td>
+                        <td>@game.Status</td>
+                        <td>@game.Winner</td>
+                        <td>@game.Moves.Count</td>
+                        <td>@game.StartedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <div class="mt-4">
+        <a class="btn btn-primary" asp-controller="Games" asp-action="Board">
+            Start New Game
+        </a>
+
+        <a class="btn btn-secondary" asp-controller="Games" asp-action="History">
+            Game History
+        </a>
+    </div>
+</div>
